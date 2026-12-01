@@ -15,6 +15,14 @@ const {
 } = await getPortfolio();
 const { labels } = site;
 const sections = navigation.filter((section) => section.visible);
+const experienceIndex = sections.findIndex((section) => section.id === "experience");
+const educationIndex = sections.findIndex((section) => section.id === "education");
+if (experienceIndex >= 0 && educationIndex >= 0) {
+    [sections[experienceIndex], sections[educationIndex]] = [
+        sections[educationIndex],
+        sections[experienceIndex],
+    ];
+}
 const projectsVisible = sections.some((section) => section.id === "projects");
 
 ---
